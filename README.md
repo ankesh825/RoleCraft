@@ -1,108 +1,108 @@
-# AI Resume Analyzer
+# RoleCraft AI — AI Resume Analyzer & Career Intelligence Platform
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
-![Java](https://img.shields.io/badge/Java-17-orange.svg)
-![Build](https://img.shields.io/badge/build-Maven-green.svg)
+![Version](https://img.shields.io/badge/version-2.0.0-indigo.svg)
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688.svg)
+![Java](https://img.shields.io/badge/Legacy%20Desktop-Java%2017%20Maven-orange.svg)
 
-A complete, modern, professional, fully working Java desktop application that analyzes resumes, extracts keywords, scores ATS compatibility, and provides intelligent AI-like suggestions based on targeted job roles.
+An intelligent, full-stack **AI Resume Analyzer & Career Intelligence Platform** upgraded from the original Java 17 Swing desktop repository (`src/main/java/com/resumeanalyzer/`). It combines secure multi-user persistence, PDF/DOCX/TXT document parsing, an explainable 6-factor ATS scoring engine, Job Description Intelligence, a truthful AI Resume Improvement Studio, a live A4 Resume Builder with PDF export, a Skills Gap Analyzer, and a Career Recommendation Engine.
 
-## 1. Project Overview
+---
 
-AI Resume Analyzer is designed to help job seekers optimize their resumes for Applicant Tracking Systems (ATS). By leveraging intelligent keyword extraction, formatting checks, and role-specific skill matching, the application assigns comprehensive scores and provides actionable feedback.
+## Core Modules
 
-This project was built to demonstrate:
-- Advanced Java Development (Java 17)
-- Object-Oriented Programming principles
-- Modern Desktop UI/UX using Swing and FlatLaf
-- Document Parsing (PDF and DOCX)
-- Regex and Pattern Matching
-- Data Serialization (JSON)
+1. **AI Resume Analyzer & Version Management** — Drag-and-drop or browse `.pdf`, `.docx`, and `.txt` resumes (5 MB limit, magic-byte validation). Extracts contact details, candidate name, sections, categorized technical/soft skills, grammar/spelling warnings, readability metrics, section-by-section feedback, version labels, search filtering, and before/after version comparison.
+2. **Explainable ATS Scoring** — Transparent 6-component weighted score breakdown (`Required Skills 35%`, `Preferred Skills 10%`, `Experience & Impact 20%`, `Education 10%`, `Section Completeness 15%`, `Formatting & Readability 10%`). Includes explicit methodology disclaimers and never fabricates hiring probabilities.
+3. **Job Description Intelligence** — Paste a job posting or upload a JD document (`.pdf`/`.docx`/`.txt`) to extract required vs. preferred skills, minimum years of experience, education criteria, and TF-IDF semantic similarity.
+4. **AI Resume Improvement Studio** — Rewrites experience bullets, professional summaries, fresher career objectives, and project descriptions with before/after comparison, suggested action verbs, and strict anti-fabrication guardrails (supports optional Google Gemini or OpenAI APIs with automatic fallback to the deterministic local NLP engine).
+5. **AI Resume Builder (9 Customizable Templates)** — Live A4 preview across **Minimal ATS-Friendly**, **Modern Professional**, **Software Developer**, **Data Scientist**, **Academic**, **Fresher**, **Experienced Professional**, **Internship Applicant**, and **Management & Business** templates, with accent color, font scale, heading style, draft persistence, print formatting, and ReportLab PDF export.
+6. **AI Interview Assistant** — Generates resume-grounded, technical, and HR/behavioral interview questions with sample answer frameworks, interactive answer evaluation, persisted practice history, and a structured preparation plan.
+7. **Cover Letter Generator** — Produces editable, job-specific cover letters grounded in verified resume facts with tone/format customization and PDF export.
+8. **Job Application Tracker** — Track saved opportunities, application status pipeline, application/interview/follow-up dates, notes, conversion analytics, and topbar reminder notifications.
+9. **LinkedIn & Public GitHub Review** — Inspects accessible public GitHub profile/repository metadata and pasted LinkedIn profile sections with explicit privacy & anti-fabrication guarantees.
+10. **Portfolio Generator** — Builds responsive personal portfolios from verified resume data across 3 layouts with Desktop/Mobile live preview and standalone HTML export.
+11. **Career Roadmap & Explorer** — Technical vs. soft skill gap identification, persistent study tracker, 3-phase learning roadmap, project recommendations, and ranked role recommendations.
+12. **Download Center & Profile Security** — Unified export hub, PBKDF2-HMAC-SHA256 auth, password updates, user-scoped SQLite persistence, and Dark/Light themes.
 
-## 2. Features
+---
 
-- **Multi-format Support:** Seamlessly read and extract text from `.pdf` and `.docx` files.
-- **Intelligent Keyword Extraction:** Automatically detects programming languages, frameworks, tools, and soft skills.
-- **Role-based Matching:** Compare resumes against roles like Java Developer, Frontend Developer, Data Analyst, etc.
-- **ATS Compatibility Scoring:** Generates an overall score out of 100 based on formatting, technical skills, and communication.
-- **AI Suggestions Engine:** Provides personalized, actionable feedback to improve the resume.
-- **Modern Dashboard:** Track historical analysis data, average scores, and recent activity.
-- **Beautiful UI:** Premium dark theme powered by FlatLaf with custom-painted metric charts and smooth layouts.
-- **Export Capabilities:** Export detailed analysis reports to `.txt`.
+## Project Structure
 
-## 3. Technologies Used
+```text
+├── backend/
+│   ├── core/          # Env config, PBKDF2 hashing, HMAC bearer tokens, file validator, rate limiter
+│   ├── db/            # SQLite persistence layer (WAL mode, user-scoped isolation)
+│   ├── routers/       # FastAPI routes (/api/auth, /api/resumes, /api/jd, /api/studio, /api/builder, /api/career)
+│   ├── services/      # Parsing, NLP/taxonomy, ATS & JD matching, AI provider, Career engine, PDF export
+│   └── main.py        # FastAPI app factory, CORS, security headers, static SPA serving
+├── frontend/          # SaaS UI (index.html, styles.css, app.js, api.js, charts.js, builder.js)
+├── tests/             # Automated pytest suite
+├── src/main/java/     # Preserved & bug-fixed legacy Java 17 Swing desktop application
+├── pom.xml            # Legacy Maven configuration
+├── requirements.txt   # Python dependencies
+├── .env.example       # Environment template
+├── PROJECT_AUDIT.md
+├── IMPLEMENTATION_PLAN.md
+└── TECHNICAL_ARCHITECTURE.md
+```
 
-- **Java 17:** Core programming language.
-- **Java Swing:** Desktop GUI framework.
-- **FlatLaf:** Modern Look and Feel library for a premium dark theme.
-- **Apache PDFBox:** Extraction of text from PDF documents.
-- **Apache POI:** Extraction of text from Word (DOCX) documents.
-- **Gson:** JSON serialization for local history storage.
-- **Maven:** Dependency and build management.
+---
 
-## 4. Installation Guide
+## Local Development Setup
 
 ### Prerequisites
-- JDK 17 or higher installed
-- Maven 3.6+ installed
-- IDE (IntelliJ IDEA or Eclipse)
+- **Python 3.11+** (`pip` included)
+- *(Optional, for legacy Swing desktop app only)* **JDK 17+** and **Maven 3.6+**
 
-### Steps to Run
-1. Clone this repository:
+### Installation & Running the Web Platform
+1. Install Python dependencies:
    ```bash
-   git clone https://github.com/yourusername/AIResumeAnalyzer.git
+   pip install -r requirements.txt
    ```
-2. Navigate to the project directory:
+2. Configure environment variables:
    ```bash
-   cd AIResumeAnalyzer
+   copy .env.example .env
    ```
-3. Build the project using Maven:
-   ```bash
-   mvn clean install
-   ```
-4. Run the application:
-   ```bash
-   mvn exec:java
-   ```
-   *(Alternatively, open the project in your IDE and run `src/main/java/com/resumeanalyzer/Main.java`)*
+   Edit `.env` to set a strong `APP_SECRET_KEY`.
+   *(Optional)* To enable external LLM rewriting instead of the free built-in local NLP engine:
+   - Set `AI_PROVIDER=gemini` and provide `GEMINI_API_KEY` (Google AI Studio / Gemini API pricing & free-tier limits apply), **or**
+   - Set `AI_PROVIDER=openai` and provide `OPENAI_API_KEY` (OpenAI usage is billed per token).
+   - Leave `AI_PROVIDER=local` to run 100% locally with zero API keys or external costs.
 
-## 5. Folder Structure
+3. Start the server:
+   ```bash
+   python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+   ```
+4. Open `http://127.0.0.1:8000` in your browser.
 
-```
-src/
-└── main/
-    └── java/
-        └── com/
-            └── resumeanalyzer/
-                ├── analytics/    # Scoring algorithms and keyword extractors
-                ├── model/        # Data POJOs (Resume, ScoreResult)
-                ├── parser/       # PDF and DOCX parsing logic
-                ├── service/      # Facades and business logic
-                ├── storage/      # JSON file I/O for history
-                ├── ui/           # Custom Swing components and layout
-                ├── utils/        # Constants and helpers
-                └── Main.java     # Application entry point
+---
+
+## Running Automated Tests
+
+```bash
+python -m pytest -v
 ```
 
-## 6. Future Improvements
+---
 
-- Integrate OpenAI/Gemini APIs for true NLP-based analysis.
-- Support for detailed graphical exports (PDF reports with charts).
-- Cloud storage integration for history sync.
-- Drag-and-drop file upload capabilities within the UI.
+## Deployment Instructions
 
-## 7. Resume Description
+1. Set environment variables on your host/container:
+   - `APP_ENV=production`
+   - `APP_SECRET_KEY=<64-char-random-secret>`
+   - `ALLOWED_ORIGINS=https://your-domain.com`
+   - `DATABASE_PATH=/var/data/career_platform.db` (mount persistent disk volume for SQLite, or migrate `backend/db/database.py` to PostgreSQL for horizontal scaling).
+2. Run behind a reverse proxy (Nginx, Caddy, Cloudflare, or Railway/Render) with TLS termination:
+   ```bash
+   uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 1
+   ```
+   *(Keep `--workers 1` when using in-memory rate limiting and SQLite, or switch rate limiting & DB to Redis + PostgreSQL for multi-worker deployments.)*
 
-**AI Resume Analyzer Desktop Application** | *Java 17, Swing, Maven, Apache PDFBox, POI*
-- Architected and developed a complete desktop application to analyze resumes and simulate ATS parsing algorithms.
-- Implemented robust file parsing for PDF and DOCX formats utilizing Apache PDFBox and POI, achieving high-accuracy text extraction.
-- Engineered an analytics layer using Regex and custom dictionaries to calculate ATS, technical, and communication scores.
-- Designed a modern, responsive UI with FlatLaf, integrating custom-painted Java2D charts and data visualization.
-- Persisted user sessions and historical data locally using Google Gson for JSON serialization.
+---
 
-## 8. Author
+## Legacy Java Desktop Application (`src/main/java/`)
 
-Developed by a highly motivated Software Engineer passionate about Java and creating practical, user-centric tools.
-
-## 9. License
-
-This project is licensed under the MIT License.
+The original Java 17 Swing desktop source in `src/main/java/com/resumeanalyzer/` is preserved with targeted fixes applied to regex skill boundary matching (`C++`, `C#`, `Node.js`), `.txt` parser support, UTF-8 history storage, role-based technical scoring, and dashboard refresh behavior. To build and run it in an environment with JDK 17+ and Maven:
+```bash
+mvn clean compile exec:java
+```

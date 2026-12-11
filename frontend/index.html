@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoleCraft AI — Resume Intelligence & Career Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Landing & Authentication View -->
+  <div id="auth-view" class="landing-shell">
+    <header class="landing-nav">
+      <div class="brand">
+        <span class="brand-mark">RC</span>
+        <span class="brand-name">RoleCraft AI</span>
+        <span class="badge badge-subtle">v2.5</span>
+      </div>
+      <div class="landing-nav-actions">
+        <button id="landing-theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle theme">
+          Toggle Theme
+        </button>
+        <a href="#auth-card" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Explainable ATS &bull; Interview Prep &bull; 9 Resume Templates &bull; Portfolio</div>
+          <h1>Career intelligence built on transparent analysis, not black-box guesses.</h1>
+          <p class="hero-subtitle">
+            Parse PDF and DOCX resumes, inspect an itemized 6-factor ATS breakdown, compare versions,
+            practice resume-grounded interviews, generate tailored cover letters, track applications,
+            and build responsive portfolios—all grounded strictly in your verified facts.
+          </p>
+          <div class="feature-grid-mini">
+            <div class="mini-card">
+              <h3>6-Factor ATS & Version Diff</h3>
+              <p>Exact weights, formulas, readability & grammar checks, plus before/after resume version comparison.</p>
+            </div>
+            <div class="mini-card">
+              <h3>9-Template Resume Studio</h3>
+              <p>Minimal ATS, Modern, Developer, Data Scientist, Academic, Fresher, Experienced, Internship & Management PDFs.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Interview & Cover Letters</h3>
+              <p>Practice technical/HR questions with answer evaluation and export job-specific PDF cover letters.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Tracker, Profiles & Portfolio</h3>
+              <p>Track job pipelines, audit public GitHub & LinkedIn profiles, and export standalone HTML portfolios.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="auth-card" class="auth-card card">
+          <div class="auth-tabs" role="tablist">
+            <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+            <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <div class="field">
+              <label for="login-email">Email Address</label>
+              <input id="login-email" type="email" autocomplete="email" required placeholder="you@domain.com" />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter password" />
+            </div>
+            <button id="login-submit" class="btn btn-primary btn-full" type="submit">Sign In to Workspace</button>
+          </form>
+
+          <form id="register-form" class="auth-form hidden">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" autocomplete="name" required minlength="2" placeholder="Alex Rivera" />
+            </div>
+            <div class="field">
+              <label for="reg-email">Email Address</label>
+              <input id="reg-email" type="email" autocomplete="email" required placeholder="you@domain.com" />
+            </div>
+            <div class="field">
+              <label for="reg-password">Password (min 8 characters)</label>
+              <input id="reg-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" />
+            </div>
+            <button id="register-submit" class="btn btn-primary btn-full" type="submit">Create Secure Account</button>
+          </form>
+
+          <p class="auth-footnote">
+            Resumes are stored privately per account using PBKDF2-HMAC-SHA256 authentication and never exposed publicly.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Authenticated SaaS Workspace -->
+  <div id="app-view" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark">RC</span>
+          <span class="brand-name">RoleCraft</span>
+        </div>
+        <button id="sidebar-close" class="btn btn-ghost btn-icon mobile-only" type="button" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <div class="nav-group-label">Intelligence</div>
+        <button class="nav-item active" data-view="dashboard" type="button"><span class="nav-dot"></span>Dashboard</button>
+        <button class="nav-item" data-view="analyzer" type="button"><span class="nav-dot"></span>Resume Analyzer</button>
+        <button class="nav-item" data-view="jd" type="button"><span class="nav-dot"></span>JD Intelligence</button>
+        <button class="nav-item" data-view="studio" type="button"><span class="nav-dot"></span>Improvement Studio</button>
+
+        <div class="nav-group-label">Creation</div>
+        <button class="nav-item" data-view="builder" type="button"><span class="nav-dot"></span>Resume Builder</button>
+        <button class="nav-item" data-view="cover-letters" type="button"><span class="nav-dot"></span>Cover Letters</button>
+        <button class="nav-item" data-view="portfolio" type="button"><span class="nav-dot"></span>Portfolio Generator</button>
+
+        <div class="nav-group-label">Career Growth</div>
+        <button class="nav-item" data-view="interview" type="button"><span class="nav-dot"></span>Interview Assistant</button>
+        <button class="nav-item" data-view="applications" type="button"><span class="nav-dot"></span>Application Tracker</button>
+        <button class="nav-item" data-view="profile-review" type="button"><span class="nav-dot"></span>LinkedIn &amp; GitHub</button>
+        <button class="nav-item" data-view="skills-gap" type="button"><span class="nav-dot"></span>Career Roadmap</button>
+        <button class="nav-item" data-view="career" type="button"><span class="nav-dot"></span>Career Explorer</button>
+
+        <div class="nav-group-label">Workspace</div>
+        <button class="nav-item" data-view="downloads" type="button"><span class="nav-dot"></span>Download Center</button>
+        <button class="nav-item" data-view="profile" type="button"><span class="nav-dot"></span>Profile &amp; Security</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="ai-provider-pill" class="provider-box">
+          <div class="provider-label">AI Engine</div>
+          <div id="ai-provider-mode" class="provider-value">Checking...</div>
+        </div>
+        <div class="user-card">
+          <div id="user-name-label" class="user-name">User</div>
+          <div id="user-email-label" class="user-email">user@example.com</div>
+          <button id="logout-btn" class="btn btn-ghost btn-sm btn-full" type="button">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button id="sidebar-open" class="btn btn-ghost btn-icon mobile-only" type="button" aria-label="Open menu">&#9776;</button>
+          <div>
+            <h1 id="page-title" class="page-title">Career Intelligence Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Real-time overview of your analyzed resumes and target readiness</p>
+          </div>
+        </div>
+        <div class="topbar-actions" style="position:relative;">
+          <button id="notif-toggle" class="btn btn-secondary btn-sm" type="button" aria-expanded="false">
+            Notifications <span id="notif-count" class="badge badge-accent">0</span>
+          </button>
+          <div id="notif-popover" class="notif-popover card hidden" role="dialog" aria-label="Notifications"></div>
+          <button id="app-theme-toggle" class="btn btn-secondary btn-sm" type="button">Light Mode</button>
+          <button id="quick-upload-btn" class="btn btn-primary btn-sm" type="button">+ Analyze Resume</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section id="view-dashboard" class="view-section active"></section>
+        <section id="view-analyzer" class="view-section hidden"></section>
+        <section id="view-jd" class="view-section hidden"></section>
+        <section id="view-studio" class="view-section hidden"></section>
+        <section id="view-builder" class="view-section hidden"></section>
+        <section id="view-cover-letters" class="view-section hidden"></section>
+        <section id="view-portfolio" class="view-section hidden"></section>
+        <section id="view-interview" class="view-section hidden"></section>
+        <section id="view-applications" class="view-section hidden"></section>
+        <section id="view-profile-review" class="view-section hidden"></section>
+        <section id="view-skills-gap" class="view-section hidden"></section>
+        <section id="view-career" class="view-section hidden"></section>
+        <section id="view-downloads" class="view-section hidden"></section>
+        <section id="view-profile" class="view-section hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

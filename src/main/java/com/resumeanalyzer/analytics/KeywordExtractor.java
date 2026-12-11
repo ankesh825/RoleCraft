@@ -11,10 +11,10 @@ import java.util.regex.Pattern;
  */
 public class KeywordExtractor {
 
-    // Regex for basic email matching
-    private static final String EMAIL_REGEX = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}";
-    // Regex for basic phone number matching (simplified)
-    private static final String PHONE_REGEX = "\\+?\\d{1,4}?[-.\\s]?\\(?\\d{1,3}?\\)?[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,4}[-.\\s]?\\d{1,9}";
+    // Regex for email matching (supports modern TLDs)
+    private static final String EMAIL_REGEX = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,24}";
+    // Regex for phone number matching
+    private static final String PHONE_REGEX = "(?:\\+?\\d{1,3}[-.\\s]?)?(?:\\(\\d{2,4}\\)|\\d{2,4})[-.\\s]?\\d{3,4}[-.\\s]?\\d{3,4}";
 
     public void extractKeywords(Resume resume) {
         String text = resume.getRawText();
@@ -27,14 +27,13 @@ public class KeywordExtractor {
 
     private void extractSkills(Resume resume, String text) {
         String lowerText = text.toLowerCase();
-        
+
         for (String skill : Constants.ALL_SKILLS) {
-            // Using regex to match whole words only to avoid partial matches (e.g. "C" in "Mac")
-            // Handle special characters in skills like C++ or Node.js
+            // Use explicit alphanumeric/symbol boundaries so skills like C++, C#, and Node.js match accurately
             String escapedSkill = Pattern.quote(skill.toLowerCase());
-            Pattern pattern = Pattern.compile("\\b" + escapedSkill + "\\b", Pattern.CASE_INSENSITIVE);
+            Pattern pattern = Pattern.compile("(?<![a-z0-9_])" + escapedSkill + "(?![a-z0-9_+#])", Pattern.CASE_INSENSITIVE);
             Matcher matcher = pattern.matcher(lowerText);
-            
+
             if (matcher.find()) {
                 resume.addSkill(skill);
             }

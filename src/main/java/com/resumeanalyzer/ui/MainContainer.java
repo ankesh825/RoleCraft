@@ -61,7 +61,10 @@ public class MainContainer extends JFrame {
         contentPanel.add(uploadPanel, "Upload");
 
         // Nav actions
-        dashBtn.addActionListener(e -> cardLayout.show(contentPanel, "Dashboard"));
+        dashBtn.addActionListener(e -> {
+            contentPanel.add(new DashboardUI(), "Dashboard");
+            cardLayout.show(contentPanel, "Dashboard");
+        });
         uploadBtn.addActionListener(e -> cardLayout.show(contentPanel, "Upload"));
 
         add(sidebar, BorderLayout.WEST);

@@ -7,6 +7,7 @@ import com.resumeanalyzer.model.ScoreResult;
 
 import java.io.*;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,11 +27,11 @@ public class ResumeStorage {
      * Saves a new score result to the history file.
      * @param result The result to save.
      */
-    public void saveResult(ScoreResult result) {
+    public synchronized void saveResult(ScoreResult result) {
         List<ScoreResult> history = loadHistory();
         history.add(result);
         
-        try (Writer writer = new FileWriter(HISTORY_FILE)) {
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(HISTORY_FILE), StandardCharsets.UTF_8)) {
             gson.toJson(history, writer);
         } catch (IOException e) {
             System.err.println("Failed to save history: " + e.getMessage());
@@ -41,13 +42,13 @@ public class ResumeStorage {
      * Loads the entire analysis history.
      * @return List of past score results.
      */
-    public List<ScoreResult> loadHistory() {
+    public synchronized List<ScoreResult> loadHistory() {
         File file = new File(HISTORY_FILE);
         if (!file.exists()) {
             return new ArrayList<>();
         }
 
-        try (Reader reader = new FileReader(file)) {
+        try (Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
             Type listType = new TypeToken<ArrayList<ScoreResult>>(){}.getType();
             List<ScoreResult> history = gson.fromJson(reader, listType);
             if (history == null) return new ArrayList<>();

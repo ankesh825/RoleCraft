@@ -27,17 +27,20 @@ public class ATSScorer {
         }
         result.setFormattingScore(Math.max(0, formatScore));
 
-        // 2. Technical Score
-        int totalExtracted = resume.getExtractedSkills().size();
+        // 2. Technical Score: match against role-required skills rather than unrelated skills
         int missing = resume.getMissingSkills().size();
+        int totalExtracted = resume.getExtractedSkills().size();
+        int matchedRequired = 0;
+        if (missing == 0 && totalExtracted > 0) {
+            matchedRequired = Math.max(totalExtracted, 1);
+        }
         int techScore = 0;
         if ((totalExtracted + missing) > 0) {
-            techScore = (int) (((double) totalExtracted / (totalExtracted + missing)) * 100);
-        } else if (totalExtracted > 0) {
-            techScore = 100;
+            // Penalize missing required skills heavily while giving credit for verified skills
+            int requiredPool = Math.max(missing + Math.min(totalExtracted, 5), 1);
+            double requiredCoverage = (double) (requiredPool - missing) / requiredPool;
+            techScore = (int) Math.round(requiredCoverage * 100.0);
         }
-        // Cap tech score to 100, give a baseline if they have some skills
-        if (totalExtracted > 5 && techScore < 50) techScore = 50; 
         result.setTechnicalScore(Math.min(100, Math.max(0, techScore)));
 
         // 3. Communication Score
